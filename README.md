@@ -67,7 +67,7 @@ cd ..
 cd cryosparc_worker
 ml cuda/11.7.1
 ./install.sh --license $LICENSE_ID --cudapath $CUDA_HOME
-./bin/cryosparcw connect --worker sh03-11n13 --master sh03-11n13 --port $PORT_NUM --nossd
+./bin/cryosparcw connect --worker sh03-11n13 --master sh03-11n13 --port $PORT_NUM --nossd ## This step is probably not necessary in a SLURM based HPC
 cd ..
 ```
 Prepare to connect master to worker. Copy and paste three following blocks of code
@@ -227,6 +227,9 @@ For a given job, create and configure your job as needed. When you click "Queue 
 1. Select "barnes-sherlock (cluster)"
 2. Select the number of gpus, number of cpus (if using gpus, consider getting double the number of cpus as gpus), amount of time you will need and your SUNetID
 3. Click "Queue"
+
+## Adding Additional Parameters for the Submission Script
+You may want to create multiple lanes within CryoSPARC so multiple configurations can be set for different groups of people. In this case, create its own cluster_info.json file (with the desired lane name) and cluster_script.sh file and run `cryosparcm cluster connect`
 
 ## Adding Additional Parameters for the Submission Script
 You may want to be able to adjust more parameters in the Sherlock job submission script. For example, you may want to use a different partition from what you're using. Here are the steps to adding more adjustable parameters for the submission script.
